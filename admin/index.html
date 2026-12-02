@@ -1,0 +1,2095 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Funderstone Securities ‹ Admin & Visitor Analytics Portal</title>
+  <link rel="icon" href="https://funderstone.com/favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --fs-primary: #004E91;
+      --fs-primary-dark: #003666;
+      --fs-primary-light: #e6f0fa;
+      --fs-accent: #c59b27;
+      --fs-bg: #f4f6f9;
+      --fs-card: #ffffff;
+      --fs-sidebar: #0b192c;
+      --fs-sidebar-hover: #162a45;
+      --fs-text: #1e293b;
+      --fs-text-muted: #64748b;
+      --fs-border: #e2e8f0;
+      --fs-success: #10b981;
+      --fs-warning: #f59e0b;
+      --fs-danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--fs-bg);
+      color: var(--fs-text);
+      font-size: 13.5px;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Top Bar */
+    .topbar {
+      height: 54px;
+      background: var(--fs-card);
+      border-bottom: 1px solid var(--fs-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .topbar-left { display: flex; align-items: center; gap: 16px; }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--fs-primary);
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .brand-logo img { height: 28px; width: auto; }
+    .brand-badge {
+      background: var(--fs-primary-light);
+      color: var(--fs-primary);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 12px; }
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--fs-success);
+      display: inline-block;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    /* Main Layout */
+    .layout-wrap { display: flex; flex: 1; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background: var(--fs-sidebar);
+      color: #fff;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px 0;
+    }
+    .nav-section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+      padding: 12px 20px 6px;
+      font-weight: 600;
+    }
+    .nav-list { list-style: none; }
+    .nav-item {
+      padding: 11px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      color: #cbd5e1;
+      font-weight: 500;
+      transition: all 0.15s;
+      border-left: 3px solid transparent;
+    }
+    .nav-item:hover {
+      background: var(--fs-sidebar-hover);
+      color: #fff;
+    }
+    .nav-item.active {
+      background: var(--fs-sidebar-hover);
+      color: #fff;
+      border-left-color: #38bdf8;
+      font-weight: 600;
+    }
+    .nav-item-left { display: flex; align-items: center; gap: 10px; }
+    .nav-count {
+      background: rgba(255,255,255,0.12);
+      color: #e2e8f0;
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 10px;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      padding: 24px 32px 48px;
+      max-width: calc(100vw - 240px);
+      overflow-x: hidden;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .page-title h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--fs-text);
+    }
+    .page-title p {
+      color: var(--fs-text-muted);
+      font-size: 13px;
+      margin-top: 2px;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--fs-border);
+      background: var(--fs-card);
+      color: var(--fs-text);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: #f8fafc; border-color: #cbd5e1; }
+    .btn-primary {
+      background: var(--fs-primary);
+      border-color: var(--fs-primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--fs-primary-dark); border-color: var(--fs-primary-dark); }
+    .btn-sm { padding: 4px 10px; font-size: 12px; }
+
+    .search-input, .select-input {
+      padding: 7px 12px;
+      border: 1px solid var(--fs-border);
+      border-radius: 6px;
+      font-size: 13px;
+      background: #fff;
+      color: var(--fs-text);
+      outline: none;
+    }
+    .search-input:focus, .select-input:focus {
+      border-color: var(--fs-primary);
+      box-shadow: 0 0 0 2px rgba(0, 78, 145, 0.12);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--fs-card);
+      border: 1px solid var(--fs-border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--fs-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--fs-text);
+      margin: 8px 0 4px;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--fs-text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Card Box */
+    .card {
+      background: var(--fs-card);
+      border: 1px solid var(--fs-border);
+      border-radius: 10px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--fs-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fafbfc;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--fs-text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-body { padding: 20px; }
+
+    /* Tables */
+    .table-responsive { width: 100%; overflow-x: auto; }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .data-table th, .data-table td {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--fs-border);
+      vertical-align: middle;
+    }
+    .data-table thead th {
+      background: #f8fafc;
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--fs-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .data-table tbody tr:hover { background: #f8fafc; }
+    .data-table tbody tr:last-child td { border-bottom: none; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .badge-blue { background: #e0f2fe; color: #0369a1; }
+    .badge-green { background: #dcfce7; color: #15803d; }
+    .badge-amber { background: #fef3c7; color: #b45309; }
+    .badge-purple { background: #f3e8ff; color: #7e22ce; }
+    .badge-gray { background: #f1f5f9; color: #475569; }
+    .badge-red { background: #fee2e2; color: #b91c1c; }
+
+    /* Tabs */
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Two-column Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 1024px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .sidebar { width: 70px; }
+      .sidebar .nav-label, .sidebar .nav-count, .sidebar .nav-section-title { display: none; }
+      .main-content { max-width: calc(100vw - 70px); }
+    }
+
+    /* Progress Bar */
+    .prog-row { margin-bottom: 12px; }
+    .prog-label { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; font-weight: 500; }
+    .prog-track { height: 8px; background: #f1f5f9; border-radius: 4px; overflow: hidden; }
+    .prog-fill { height: 100%; background: var(--fs-primary); border-radius: 4px; }
+
+    /* Alert Banner */
+    .info-banner {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-left: 4px solid var(--fs-primary);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .info-banner-title { font-weight: 700; color: #0c4a6e; margin-bottom: 4px; font-size: 14px; }
+    .info-banner-desc { color: #0369a1; font-size: 13px; }
+
+    /* Code Snippet Box */
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 12px;
+      overflow-x: auto;
+      line-height: 1.6;
+      margin-top: 8px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 20px;
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal-box {
+      background: #fff;
+      width: 850px;
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--fs-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+    }
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    /* Login Lock Screen */
+    #fs-login-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #0b192c 0%, #003666 55%, #004E91 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999999;
+      padding: 20px;
+    }
+    .login-card {
+      background: #ffffff;
+      width: 380px;
+      max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+      padding: 32px 28px;
+      text-align: center;
+    }
+    .login-logo {
+      height: 36px;
+      width: auto;
+      margin-bottom: 16px;
+    }
+    .login-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--fs-text);
+      margin-bottom: 4px;
+    }
+    .login-subtitle {
+      font-size: 12.5px;
+      color: var(--fs-text-muted);
+      margin-bottom: 22px;
+    }
+    .login-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--fs-border);
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 14px;
+      outline: none;
+      transition: all 0.15s;
+    }
+    .login-input:focus {
+      border-color: var(--fs-primary);
+      box-shadow: 0 0 0 3px rgba(0, 78, 145, 0.15);
+    }
+    .login-btn {
+      width: 100%;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      background: var(--fs-primary);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .login-btn:hover {
+      background: var(--fs-primary-dark);
+    }
+    .login-error {
+      color: var(--fs-danger);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-top: 12px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Password & Google 2FA Login Overlay -->
+  <div id="fs-login-overlay">
+    <form class="login-card" onsubmit="event.preventDefault(); performAdminLogin();">
+      <img src="https://funderstone.com/2022/05/cropped-funderstone-logo.png" alt="Funderstone Securities" class="login-logo" onerror="this.style.display='none'">
+      <div class="login-title">Funderstone Admin Portal</div>
+      <div class="login-subtitle">萬基證券網站與客戶訪問數據管理後台</div>
+
+      <!-- Step 1: Password -->
+      <div id="fsLoginStepPwd">
+        <div style="text-align:left; font-size:12px; font-weight:600; color:var(--fs-text-muted); margin-bottom:6px;">管理員密碼 (Admin Password)</div>
+        <input type="password" id="fsAdminPwdInput" class="login-input" placeholder="請輸入管理密碼..." autocomplete="current-password" autofocus>
+        <button type="submit" class="login-btn" id="fsLoginBtn">🔐 下一步 / 登入 (Sign In)</button>
+      </div>
+
+      <!-- Step 2: Google 2FA Token -->
+      <div id="fsLoginStep2FA" style="display:none;">
+        <div style="background:#dcfce7; border:1px solid #86efac; padding:8px 10px; border-radius:6px; font-size:12px; color:#15803d; margin-bottom:14px; display:flex; align-items:center; justify-content:center; gap:6px; font-weight:600;">
+          <span>🛡️</span> <span>Google Authenticator 雙重驗證保護中</span>
+        </div>
+        <div style="text-align:left; font-size:12px; font-weight:600; color:var(--fs-text-muted); margin-bottom:6px;">Google 2FA 六位動態安全碼 (6-Digit Code)</div>
+        <input type="text" id="fs2faTokenInput" class="login-input" maxlength="6" placeholder="000000" style="font-size:20px; letter-spacing:6px; text-align:center; font-family:monospace; font-weight:700;" autocomplete="one-time-code" onkeydown="if(event.key==='Enter'){event.preventDefault();verifyAndComplete2FALogin();}">
+        <button type="button" class="login-btn" onclick="verifyAndComplete2FALogin()" style="margin-bottom:8px;">✅ 驗證並進入後台 (Verify 2FA)</button>
+        <button type="button" class="btn btn-sm" onclick="cancel2FALogin()" style="width:100%; justify-content:center;">← 返回密碼輸入</button>
+      </div>
+
+      <div class="login-error" id="fsLoginError">❌ 密碼或驗證碼錯誤，請重新輸入</div>
+    </form>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="https://funderstone.com/" target="_blank" class="brand-logo">
+        <img src="https://funderstone.com/2022/05/cropped-funderstone-logo.png" alt="Funderstone" onerror="this.style.display='none'">
+        <span>FUNDERSTONE SECURITIES 萬基證券</span>
+      </a>
+      <span class="brand-badge">Admin & Visitor Portal</span>
+    </div>
+    <div class="topbar-right">
+      <span style="font-size:12px; color:var(--fs-text-muted); display:flex; align-items:center; gap:6px;">
+        <span class="status-dot" id="liveDot"></span>
+        <span id="siteStatusText">Checking funderstone.com...</span>
+      </span>
+      <button class="btn btn-sm" onclick="syncAllData()">🔄 同步最新網站數據</button>
+      <a href="https://github.com/gresourceshk/funderstone" target="_blank" class="btn btn-sm">GitHub Repo ↗</a>
+      <a href="https://funderstone.com/" target="_blank" class="btn btn-sm btn-primary">前往官網 ↗</a>
+      <button class="btn btn-sm" style="color:var(--fs-danger); border-color:#fecaca;" onclick="performAdminLogout()">🚪 登出</button>
+    </div>
+  </header>
+
+  <div class="layout-wrap">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div>
+        <div class="nav-section-title">核心監控 (Analytics & Overview)</div>
+        <ul class="nav-list">
+          <li class="nav-item active" onclick="switchTab('overviewTab', this)">
+            <span class="nav-item-left">📊 <span class="nav-label">總覽儀表板 (Overview)</span></span>
+          </li>
+          <li class="nav-item" onclick="switchTab('visitorsTab', this)">
+            <span class="nav-item-left">👥 <span class="nav-label">訪客與流量監控 (Client Visits)</span></span>
+            <span class="nav-count" id="navVisitBadge">Live</span>
+          </li>
+        </ul>
+
+        <div class="nav-section-title">網站資料庫 (Website Data)</div>
+        <ul class="nav-list">
+          <li class="nav-item" onclick="switchTab('pagesTab', this)">
+            <span class="nav-item-left">🌐 <span class="nav-label">全站頁面管理 (All Pages)</span></span>
+            <span class="nav-count" id="navPagesCount">--</span>
+          </li>
+          <li class="nav-item" onclick="switchTab('pdfsTab', this)">
+            <span class="nav-item-left">📄 <span class="nav-label">開戶表格與文件 (PDF Docs)</span></span>
+            <span class="nav-count" id="navPdfsCount">--</span>
+          </li>
+          <li class="nav-item" onclick="switchTab('newsTab', this)">
+            <span class="nav-item-left">📢 <span class="nav-label">最新消息與通告 (Notices)</span></span>
+            <span class="nav-count" id="navNewsCount">--</span>
+          </li>
+          <li class="nav-item" onclick="switchTab('mediaTab', this)">
+            <span class="nav-item-left">🖼️ <span class="nav-label">媒體與圖片庫 (Media Assets)</span></span>
+            <span class="nav-count" id="navMediaCount">--</span>
+          </li>
+        </ul>
+
+        <div class="nav-section-title">系統與安全 (System & Security)</div>
+        <ul class="nav-list">
+          <li class="nav-item" onclick="switchTab('commitsTab', this)">
+            <span class="nav-item-left">🕒 <span class="nav-label">更新紀錄與設定 (Git & DNS)</span></span>
+          </li>
+          <li class="nav-item" onclick="switchTab('securityTab', this)">
+            <span class="nav-item-left">🛡️ <span class="nav-label">密碼與 Google 2FA (Security)</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <div style="padding: 16px 20px; border-top: 1px solid #1e293b; font-size: 11.5px; color: #64748b;">
+        <div><strong>Repo:</strong> gresourceshk/funderstone</div>
+        <div><strong>Domain:</strong> funderstone.com</div>
+        <div style="margin-top:4px;" id="lastSyncTime">尚未同步</div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+      <!-- TAB 1: OVERVIEW -->
+      <div class="tab-pane active" id="overviewTab">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>萬基證券網站管理總覽 (Funderstone Website & Data Overview)</h1>
+            <p>實時連接 <code>gresourceshk/funderstone</code> 儲存庫與 <code>https://funderstone.com/</code> 線上環境</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn" onclick="exportInventoryCSV()">📥 匯出全站資料清單 (Export CSV)</button>
+          </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label"><span>🌐 全站網頁總數 (HTML Pages)</span> <span>TC / EN / SC</span></div>
+            <div class="kpi-value" id="kpiTotalPages">--</div>
+            <div class="kpi-sub" id="kpiPagesBreakdown">載入中...</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>📄 官方客戶表格與 PDF</span> <span>2022 - 2023</span></div>
+            <div class="kpi-value" id="kpiTotalPdfs">--</div>
+            <div class="kpi-sub">開戶表格、CRS、收費表、交易指南</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>👥 本次及歷史訪客記錄</span> <span class="badge badge-green">Active</span></div>
+            <div class="kpi-value" id="kpiVisitorCount">--</div>
+            <div class="kpi-sub" id="kpiVisitorSub">點擊「訪客與流量監控」查看明細</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>⚡ 伺服器與 CDN 狀態</span> <span>GitHub Pages</span></div>
+            <div class="kpi-value" style="color:var(--fs-success); font-size:20px; margin-top:12px;" id="kpiServerStatus">Online (200 OK)</div>
+            <div class="kpi-sub" id="kpiFastlyInfo">Fastly Edge CDN 加速中</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Language & Section Breakdown -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📊 網站語言與業務板塊分佈 (Content Distribution)</div>
+            </div>
+            <div class="card-body" id="langBreakdownBox">
+              <div style="color:var(--fs-text-muted);">正在分析儲存庫結構...</div>
+            </div>
+          </div>
+
+          <!-- Core Business Links Quick Check -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🏦 萬基證券核心業務與服務入口 (Core Business Portals)</div>
+            </div>
+            <div class="card-body" style="padding:0;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>業務部門 / 頁面</th>
+                    <th>語系支援</th>
+                    <th>類型</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>經紀業務 (Brokerage / Economic Business)</strong><div style="font-size:11.5px; color:var(--fs-text-muted);">證券交易、期貨、IPO融資、海外股票、外部資產管理</div></td>
+                    <td><span class="badge badge-blue">繁</span> <span class="badge badge-green">EN</span> <span class="badge badge-amber">简</span></td>
+                    <td>7 子頁面</td>
+                    <td><a href="https://funderstone.com/our-business/economic-business/" target="_blank" class="btn btn-sm">查看 ↗</a></td>
+                  </tr>
+                  <tr>
+                    <td><strong>資產管理 (Asset Management)</strong><div style="font-size:11.5px; color:var(--fs-text-muted);">全權委託投資、私人家族辦公室、成立離岸基金、獨立投資經理</div></td>
+                    <td><span class="badge badge-blue">繁</span> <span class="badge badge-green">EN</span> <span class="badge badge-amber">简</span></td>
+                    <td>6 子頁面</td>
+                    <td><a href="https://funderstone.com/our-business/asset-management/" target="_blank" class="btn btn-sm">查看 ↗</a></td>
+                  </tr>
+                  <tr>
+                    <td><strong>投資銀行 (Investment Banking)</strong><div style="font-size:11.5px; color:var(--fs-text-muted);">企業融資、財務顧問、資本市場</div></td>
+                    <td><span class="badge badge-blue">繁</span> <span class="badge badge-green">EN</span> <span class="badge badge-amber">简</span></td>
+                    <td>4 子頁面</td>
+                    <td><a href="https://funderstone.com/our-business/investment-bank/" target="_blank" class="btn btn-sm">查看 ↗</a></td>
+                  </tr>
+                  <tr>
+                    <td><strong>貸款服務與私募投資 (Loans & Private Investment)</strong><div style="font-size:11.5px; color:var(--fs-text-muted);">中小企貸款、物業按揭、結構產品融資、私募投資</div></td>
+                    <td><span class="badge badge-blue">繁</span> <span class="badge badge-green">EN</span> <span class="badge badge-amber">简</span></td>
+                    <td>5 子頁面</td>
+                    <td><a href="https://funderstone.com/our-business/loan-services/" target="_blank" class="btn btn-sm">查看 ↗</a></td>
+                  </tr>
+                  <tr>
+                    <td><strong>客戶服務與交易軟件 (Customer Service & Software)</strong><div style="font-size:11.5px; color:var(--fs-text-muted);">網上開戶、表格下載、收費表、按金比率、捷利交易寶 / 2Go</div></td>
+                    <td><span class="badge badge-blue">繁</span> <span class="badge badge-green">EN</span> <span class="badge badge-amber">简</span></td>
+                    <td>13 子頁面</td>
+                    <td><a href="https://funderstone.com/customer-service/" target="_blank" class="btn btn-sm">查看 ↗</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: CLIENT VISIT INFORMATION -->
+      <div class="tab-pane" id="visitorsTab">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>👥 客戶訪問與流量監控 (Client Visit Information & Analytics)</h1>
+            <p>查看實時客戶訪問明細（IP、國家地區、瀏覽頁面、設備、來源）及 Cloudflare / GitHub 流量數據</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn" onclick="detectCurrentClientVisit()">📍 測試並記錄當前訪問 (Test My Visit)</button>
+            <button class="btn btn-primary" onclick="refreshVisitorAnalytics()">🔄 刷新訪客數據 (Refresh)</button>
+          </div>
+        </div>
+
+        <!-- Architecture Status Diagnosis -->
+        <div class="info-banner">
+          <div>
+            <div class="info-banner-title">🔍 Funderstone.com 網站流量架構診斷 (Current Website Tracking Diagnosis)</div>
+            <div class="info-banner-desc">
+              經檢測 <code>https://funderstone.com/</code> 及 GitHub 儲存庫原始碼：<br>
+              1. <strong>託管架構：</strong> 網站目前直接由 <strong>GitHub Pages (Fastly CDN)</strong> 提供靜態服務，尚未在全站 HTML 內安裝訪客記錄器（無 Google Analytics / Cloudflare Beacon）。<br>
+              2. <strong>我們已為您配置好下方的「實時客戶訪問監控面板」：</strong> 您可以在下方直接連接 <strong>Cloudflare GraphQL / Worker</strong> 或 <strong>GitHub Repository Traffic API</strong>，並查看實時訪客的 <strong>IP、所在城市/地區、ISP 網絡商、訪問頁面、設備型號與停留時間</strong>。
+            </div>
+          </div>
+          <button class="btn btn-sm" onclick="document.getElementById('configAnalyticsCard').scrollIntoView({behavior:'smooth'})">⚙️ 設定 API 連接</button>
+        </div>
+
+        <!-- Timeframe Cards -->
+        <div class="kpi-grid" style="grid-template-columns: repeat(5, 1fr);">
+          <div class="kpi-card" style="text-align:center;">
+            <div style="font-size:12px; font-weight:600; color:var(--fs-text-muted);">30 分鐘 (30 Mins)</div>
+            <div class="kpi-value" id="vStat30m">--</div>
+            <div style="font-size:11.5px; color:var(--fs-text-muted);" id="vReq30m">獨立訪客 / 請求</div>
+          </div>
+          <div class="kpi-card" style="text-align:center;">
+            <div style="font-size:12px; font-weight:600; color:var(--fs-text-muted);">1 小時 (1 Hour)</div>
+            <div class="kpi-value" id="vStat1h">--</div>
+            <div style="font-size:11.5px; color:var(--fs-text-muted);" id="vReq1h">獨立訪客 / 請求</div>
+          </div>
+          <div class="kpi-card" style="text-align:center;">
+            <div style="font-size:12px; font-weight:600; color:var(--fs-text-muted);">6 小時 (6 Hours)</div>
+            <div class="kpi-value" id="vStat6h">--</div>
+            <div style="font-size:11.5px; color:var(--fs-text-muted);" id="vReq6h">獨立訪客 / 請求</div>
+          </div>
+          <div class="kpi-card" style="text-align:center;">
+            <div style="font-size:12px; font-weight:600; color:var(--fs-text-muted);">24 小時 (24 Hours)</div>
+            <div class="kpi-value" style="color:var(--fs-primary);" id="vStat24h">--</div>
+            <div style="font-size:11.5px; color:var(--fs-primary); font-weight:600;" id="vReq24h">獨立訪客 / 請求</div>
+          </div>
+          <div class="kpi-card" style="text-align:center; background:#f0f9ff; border-color:#bae6fd;">
+            <div style="font-size:12px; font-weight:700; color:#0369a1;">14 天總覽 (14 Days)</div>
+            <div class="kpi-value" style="color:#0369a1;" id="vStat14d">--</div>
+            <div style="font-size:11.5px; color:#0369a1;" id="vReq14d">總瀏覽量 (Views)</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Country / Region Distribution -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📍 訪客國家與地區分佈 (Visitor Locations)</div>
+              <span class="badge badge-blue" id="geoSourceBadge">Real-Time GeoIP</span>
+            </div>
+            <div class="card-body" id="visitorCountriesBox">
+              <div style="color:var(--fs-text-muted);">載入中...</div>
+            </div>
+          </div>
+
+          <!-- Top Visited Pages & Referrers -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🔥 熱門訪問頁面與來源 (Top Visited Pages & Referrers)</div>
+            </div>
+            <div class="card-body" id="topVisitedPagesBox">
+              <div style="color:var(--fs-text-muted);">載入中...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Client Visit Log Table -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📋 實時客戶訪問明細記錄表 (Client Visit Session Log)</div>
+            <div style="display:flex; gap:8px;">
+              <input type="text" class="search-input" id="visitSearchInput" placeholder="搜尋 IP、地區、頁面、設備..." oninput="renderVisitorLogTable()">
+              <button class="btn btn-sm" onclick="clearLocalVisitLogs()">🗑️ 清除本地測試記錄</button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>訪問時間 (Timestamp)</th>
+                  <th>客戶端 IP 與網絡商 (Client IP & ISP)</th>
+                  <th>國家 / 城市 (Location)</th>
+                  <th>訪問頁面路徑 (Visited Page)</th>
+                  <th>語系 (Lang)</th>
+                  <th>設備與瀏覽器 (Device / OS)</th>
+                  <th>來源 (Referrer)</th>
+                </tr>
+              </thead>
+              <tbody id="visitorLogTbody">
+                <tr><td colspan="7" style="text-align:center; padding:24px;">正在讀取客戶訪問數據...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Analytics API Connection & Tracker Setup -->
+        <div class="card" id="configAnalyticsCard">
+          <div class="card-header">
+            <div class="card-title">⚙️ 流量數據源連接設定 (Connect Cloudflare / GitHub Traffic API)</div>
+          </div>
+          <div class="card-body">
+            <div class="grid-2">
+              <div>
+                <h4 style="margin-bottom:8px; font-size:14px;">選項 A：連接 GitHub Repository Traffic API (`gresourceshk/funderstone`)</h4>
+                <p style="font-size:12.5px; color:var(--fs-text-muted); margin-bottom:12px;">
+                  輸入具有 <code>gresourceshk/funderstone</code> 權限的 GitHub Personal Access Token (PAT)，即可直接讀取 GitHub 官方統計的過去 14 天每日獨立訪客 (Unique Visitors)、總瀏覽量 (Views)、來源網站 (Referrers) 及熱門頁面 (Popular Paths)。
+                </p>
+                <div style="display:flex; gap:8px; margin-bottom:16px;">
+                  <input type="password" id="ghPatInput" class="search-input" style="flex:1;" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx (GitHub Token)">
+                  <button class="btn btn-primary" onclick="saveAndFetchGitHubTraffic()">儲存並讀取 GitHub 流量</button>
+                </div>
+
+                <h4 style="margin-bottom:8px; font-size:14px;">選項 B：連接 Cloudflare Zone Analytics API</h4>
+                <p style="font-size:12.5px; color:var(--fs-text-muted); margin-bottom:12px;">
+                  若 <code>funderstone.com</code> 啟用 Cloudflare CDN 或自訂 Worker，輸入 Zone ID 與 API Token 即可讀取 30m / 1h / 6h / 24h 全球邊緣訪客數據。
+                </p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <input type="text" id="cfZoneInput" class="search-input" style="flex:1; min-width:160px;" placeholder="Cloudflare Zone ID">
+                  <input type="password" id="cfTokenInput" class="search-input" style="flex:1; min-width:160px;" placeholder="Cloudflare API Token">
+                  <button class="btn btn-primary" onclick="saveAndFetchCloudflareTraffic()">連接 Cloudflare</button>
+                </div>
+                <div id="apiConnMsg" style="margin-top:10px; font-size:12.5px; font-weight:600;"></div>
+              </div>
+
+              <div>
+                <h4 style="margin-bottom:8px; font-size:14px;">💡 如何在不改動現有頁面的情況下收集每位客戶的詳細訪問資訊？</h4>
+                <p style="font-size:12.5px; color:var(--fs-text-muted);">
+                  因為全站所有 95 個頁面都已經載入了 <code>/mobile-menu-fix.js</code>，若您日後希望記錄每位訪客的即時點擊與停留明細，只需在 <code>mobile-menu-fix.js</code> 尾部加入以下輕量級無感追蹤信標（不會影響網站外觀或功能）：
+                </p>
+                <div class="code-box">// 輕量級客戶訪問記錄器 (可選配至 Cloudflare Worker / Google Analytics 4)
+(function() {
+  var visitPayload = {
+    url: location.pathname,
+    lang: document.documentElement.lang || 'zh-hant',
+    ref: document.referrer || 'Direct',
+    ua: navigator.userAgent,
+    screen: window.innerWidth + 'x' + window.innerHeight,
+    ts: new Date().toISOString()
+  };
+  // navigator.sendBeacon('https://your-worker.workers.dev/collect', JSON.stringify(visitPayload));
+})();</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: ALL WEBSITE PAGES -->
+      <div class="tab-pane" id="pagesTab">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>🌐 全站網頁資料管理 (All Website Pages Inventory)</h1>
+            <p>涵蓋繁體中文 (TC)、英文 (EN)、簡體中文 (SC) 所有 HTML 頁面，支援即時預覽與源碼檢查</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" id="pageSearchInput" class="search-input" placeholder="搜尋頁面路徑或標題..." oninput="renderPagesTable()">
+            <select id="pageLangFilter" class="select-input" onchange="renderPagesTable()">
+              <option value="ALL">所有語系 (All Languages)</option>
+              <option value="TC">繁體中文 (Traditional Chinese)</option>
+              <option value="EN">英文 (English /en/)</option>
+              <option value="SC">簡體中文 (Simplified /zh-hans/)</option>
+            </select>
+            <select id="pageCatFilter" class="select-input" onchange="renderPagesTable()">
+              <option value="ALL">所有分類 (All Sections)</option>
+              <option value="Home">首頁 (Home)</option>
+              <option value="About">關於萬基 (About Funderstone)</option>
+              <option value="Business">我們業務 (Our Business)</option>
+              <option value="Service">客戶服務 (Customer Service)</option>
+              <option value="Software">交易及軟件 (Trading & Software)</option>
+              <option value="News">最新消息及通告 (News & Notices)</option>
+              <option value="Legal">私隱及免責聲明 (Legal & Policy)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>語系 (Lang)</th>
+                  <th>業務板塊 (Section)</th>
+                  <th>頁面名稱與路由路徑 (Page Path)</th>
+                  <th>檔案大小</th>
+                  <th>操作與檢查 (Actions)</th>
+                </tr>
+              </thead>
+              <tbody id="pagesTbody">
+                <tr><td colspan="6" style="text-align:center; padding:24px;">載入中...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: PDF DOCUMENTS & FORMS -->
+      <div class="tab-pane" id="pdfsTab">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>📄 客戶開戶表格、收費表與合規文件庫 (Client PDF Documents & Forms)</h1>
+            <p>網站上所有提供予客戶下載的 PDF 文件（個人/公司開戶、專業投資者 PI、CRS 申報、收費表 v322、按金比率等）</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="pdfSearchInput" class="search-input" placeholder="搜尋文件名稱 (如 CRS, PI, Charges)..." oninput="renderPdfsTable()">
+            <select id="pdfYearFilter" class="select-input" onchange="renderPdfsTable()">
+              <option value="ALL">所有年份 (All Years)</option>
+              <option value="2023">2023 年文件</option>
+              <option value="2022">2022 年文件</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>文件類別 (Category)</th>
+                  <th>文件名稱 (File Name)</th>
+                  <th>存放路徑 (Path)</th>
+                  <th>檔案大小</th>
+                  <th>操作 (Actions)</th>
+                </tr>
+              </thead>
+              <tbody id="pdfsTbody">
+                <tr><td colspan="6" style="text-align:center; padding:24px;">載入中...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: NEWS & NOTICES -->
+      <div class="tab-pane" id="newsTab">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>📢 最新消息與客戶通告 (Company Announcements & Notices)</h1>
+            <p>萬基證券發佈的重要通告（包括利率更改通知、搬遷啟示、惡劣天氣安排、停用渣打銀行帳戶、GoTrade 更新等）</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>通告主題 (Announcement Title)</th>
+                  <th>繁體中文版 (TC)</th>
+                  <th>英文版 (EN)</th>
+                  <th>簡體中文版 (SC)</th>
+                </tr>
+              </thead>
+              <tbody id="newsTbody">
+                <tr>
+                  <td><strong>利率更改通知 (Interest Rate Change Notice)</strong></td>
+                  <td><a href="https://funderstone.com/%E5%88%A9%E7%8E%87%E6%9B%B4%E6%94%B9%E9%80%9A%E7%9F%A5/" target="_blank" class="btn btn-sm">開啟繁體版 ↗</a></td>
+                  <td><a href="https://funderstone.com/en/interest-rate-change-notice/" target="_blank" class="btn btn-sm">Open EN ↗</a></td>
+                  <td><a href="https://funderstone.com/zh-hans/%E5%88%A9%E7%8E%87%E6%9B%B4%E6%94%B9%E9%80%9A%E7%9F%A5/" target="_blank" class="btn btn-sm">开启简体版 ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>搬遷啟示 (Notice of Office Relocation)</strong></td>
+                  <td><a href="https://funderstone.com/%E6%90%AC%E9%81%B7%E5%95%9F%E7%A4%BA/" target="_blank" class="btn btn-sm">開啟繁體版 ↗</a></td>
+                  <td><a href="https://funderstone.com/en/notice-of-office-relocation/" target="_blank" class="btn btn-sm">Open EN ↗</a></td>
+                  <td><a href="https://funderstone.com/zh-hans/%E6%90%AC%E9%81%B7%E5%95%9F%E7%A4%BA/" target="_blank" class="btn btn-sm">开启简体版 ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>舊版本手機交易程式 GoTrade 已停用通知</strong></td>
+                  <td><a href="https://funderstone.com/%E8%88%8A%E7%89%88%E6%9C%AC%E6%89%8B%E6%A9%9F%E4%BA%A4%E6%98%93%E7%A8%8B%E5%BC%8Fgotrade%E5%B7%B2%E5%81%9C%E7%94%A8-%E8%AB%8B%E6%9B%B4%E6%96%B0%E6%89%8B%E6%A9%9F%E4%BA%A4%E6%98%93%E7%A8%8B%E5%BC%8F/" target="_blank" class="btn btn-sm">開啟繁體版 ↗</a></td>
+                  <td><a href="https://funderstone.com/en/gotrade-mobile-app-were-no-longer-supported-please-download-and-install-new-mobile-trading-app/" target="_blank" class="btn btn-sm">Open EN ↗</a></td>
+                  <td><a href="https://funderstone.com/zh-hans/%E6%97%A7%E7%89%88%E6%9C%AC%E6%89%8B%E6%9C%BA%E4%BA%A4%E6%98%93%E7%A8%8B%E5%BA%8Fgotrade%E5%B7%B2%E5%81%9C%E7%94%A8-%E8%AF%B7%E6%9B%B4%E6%96%B0%E6%89%8B%E6%9C%BA%E4%BA%A4%E6%98%93%E7%A8%8B%E5%BA%8F/" target="_blank" class="btn btn-sm">开启简体版 ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>全新版本網上交易系統即將上線 (All-New Web Trading Launch)</strong></td>
+                  <td><a href="https://funderstone.com/news/" target="_blank" class="btn btn-sm">最新消息列表 ↗</a></td>
+                  <td><a href="https://funderstone.com/en/the-all-new-version-of-web-trading-will-be-launched/" target="_blank" class="btn btn-sm">Open EN ↗</a></td>
+                  <td><a href="https://funderstone.com/zh-hans/%E5%85%A8%E6%96%B0%E7%89%88%E6%9C%AC%E7%BD%91%E4%B8%8A%E4%BA%A4%E6%98%93%E7%B3%BB%E7%BB%9F%E5%8D%B3%E5%B0%86%E4%B8%8A%E7%BA%BF/" target="_blank" class="btn btn-sm">开启简体版 ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>停止使用渣打銀行帳戶通知 (Standard Chartered Account Notice)</strong></td>
+                  <td><a href="https://funderstone.com/news/" target="_blank" class="btn btn-sm">最新消息列表 ↗</a></td>
+                  <td><a href="https://funderstone.com/en/our-company-will-stop-using-the-standard-chartered-bank-account-after-30th-april-2022/" target="_blank" class="btn btn-sm">Open EN ↗</a></td>
+                  <td><a href="https://funderstone.com/zh-hans/%E6%9C%AC%E5%85%AC%E5%8F%B8%E5%B0%87%E6%96%BC4%E6%9C%8830%E6%97%A5%E5%8F%B7%E5%90%8E%E5%81%9C%E6%AD%A2%E4%BD%BF%E7%94%A8%E6%B8%A3%E6%89%93%E9%93%B6%E8%A1%8C%E5%B8%90%E6%88%B6/" target="_blank" class="btn btn-sm">开启简体版 ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>香港證券及衍生產品市場在惡劣天氣下的服務安排 (Severe Weather Arrangements)</strong></td>
+                  <td><a href="https://funderstone.com/news/" target="_blank" class="btn btn-sm">最新消息列表 ↗</a></td>
+                  <td><a href="https://funderstone.com/en/service-arrangements-for-hong-kong-securities-and-derivatives-markets-during-severe-weather-conditions/" target="_blank" class="btn btn-sm">Open EN ↗</a></td>
+                  <td><a href="https://funderstone.com/zh-hans/%E9%A6%99%E6%B8%AF%E8%AF%81%E5%88%B8%E5%8F%8A%E8%A1%8D%E7%94%9F%E4%BA%A7%E5%93%81%E5%B8%82%E5%9C%BA%E5%9C%A8%E6%81%B6%E5%8A%A3%E5%A4%A9%E6%B0%94%E4%B8%8B%E7%9A%84%E6%9C%8D%E5%8A%A1%E5%AE%89%E6%8E%92/" target="_blank" class="btn btn-sm">开启简体版 ↗</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: MEDIA ASSETS -->
+      <div class="tab-pane" id="mediaTab">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>🖼️ 網站圖片與品牌資產庫 (Media & Brand Assets)</h1>
+            <p>儲存於 <code>2021/</code> 及 <code>2022/</code> 目錄下的官方 Logo、橫幅 Banner 及業務圖標</p>
+          </div>
+          <input type="text" id="mediaSearchInput" class="search-input" placeholder="搜尋圖片名稱..." oninput="renderMediaGrid()">
+        </div>
+
+        <div id="mediaGridBox" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap:16px;">
+        </div>
+      </div>
+
+      <!-- TAB 7: GIT COMMITS & SYSTEM -->
+      <div class="tab-pane" id="commitsTab">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>🕒 儲存庫更新紀錄與系統設定 (Git Commits & System Configuration)</h1>
+            <p>來自 <code>https://github.com/gresourceshk/funderstone</code> 的最新提交紀錄與網域配置</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🌐 網域與架構資訊 (Domain & Infrastructure)</div>
+            </div>
+            <div class="card-body">
+              <table class="data-table">
+                <tbody>
+                  <tr><td><strong>自訂網域 (CNAME)</strong></td><td><code>funderstone.com</code></td></tr>
+                  <tr><td><strong>GitHub 儲存庫</strong></td><td><code>gresourceshk/funderstone</code> (Branch: <code>main</code>)</td></tr>
+                  <tr><td><strong>網站生成器</strong></td><td>WordPress Static Export (Elementor + Polylang 三語系)</td></tr>
+                  <tr><td><strong>全站行動端選單修復腳本</strong></td><td><code>/mobile-menu-fix.js</code> (10.6 KB)</td></tr>
+                  <tr><td><strong>CDN 節點</strong></td><td>GitHub Pages / Fastly Edge (Hong Kong / Southeast Asia)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📝 最近 Git 提交紀錄 (Recent Commits)</div>
+            </div>
+            <div class="card-body" style="padding:0;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Commit SHA</th>
+                    <th>提交訊息 (Message)</th>
+                    <th>作者與時間</th>
+                  </tr>
+                </thead>
+                <tbody id="commitsTbody">
+                  <tr><td colspan="3" style="text-align:center; padding:20px;">載入中...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 8: SECURITY & GOOGLE 2FA -->
+      <div class="tab-pane" id="securityTab">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>🛡️ 帳號安全與 Google 2FA 雙重驗證 (Security & Google Authenticator 2FA)</h1>
+            <p>管理 Funderstone 後台登入密碼與 Google Authenticator 六位動態安全碼</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Google 2FA Setup Card -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📱 Google Authenticator 雙重身分驗證 (2FA Security)</div>
+              <span class="badge" id="twoFactorBadge">檢測中...</span>
+            </div>
+            <div class="card-body">
+              <p style="font-size:13px; color:var(--fs-text-muted); margin-bottom:16px;">
+                啟用後，每次登入萬基證券管理後台除了輸入管理員密碼外，還必須驗證手機上 <strong>Google Authenticator</strong>（或 Microsoft Authenticator）App 產生的 6 位數動態驗證碼。
+              </p>
+
+              <!-- Status: Disabled -->
+              <div id="twoFaStatusDisabled" style="display:none; padding:16px; background:#fffbeb; border:1px solid #fde68a; border-left:4px solid #f59e0b; border-radius:8px; margin-bottom:16px;">
+                <div style="font-weight:700; color:#92400e; margin-bottom:4px;">⚠️ 目前狀態：尚未啟用 Google 2FA</div>
+                <div style="font-size:12.5px; color:#b45309; margin-bottom:12px;">點擊下方按鈕生成專屬 QR Code 與安全金鑰以綁定手機 Authenticator。</div>
+                <button type="button" class="btn btn-primary" onclick="start2FASetup()">🚀 立即設定並啟用 Google 2FA</button>
+              </div>
+
+              <!-- Setup Wizard -->
+              <div id="twoFaSetupWizard" style="display:none; padding:16px; background:#f8fafc; border:1px solid var(--fs-border); border-radius:8px; margin-bottom:16px;">
+                <h4 style="margin-bottom:10px; font-size:14px;">📲 綁定步驟：</h4>
+                <ol style="margin:0 0 16px 20px; font-size:12.5px; line-height:1.8; color:var(--fs-text);">
+                  <li>在手機上打開 <strong>Google Authenticator</strong> 或 <strong>Microsoft Authenticator</strong>。</li>
+                  <li>點擊右下角「<strong>+</strong>」號，選擇「<strong>掃描 QR 圖碼</strong>」掃描下方條碼。</li>
+                  <li>若無法掃描，請選擇「輸入設定金鑰」，帳戶名稱輸入 <code>Funderstone Admin</code>，並貼上下方金鑰。</li>
+                  <li>輸入手機 App 顯示的 6 位數驗證碼完成綁定。</li>
+                </ol>
+
+                <div style="display:flex; flex-wrap:wrap; gap:16px; align-items:center; background:#fff; padding:14px; border:1px solid var(--fs-border); border-radius:8px; margin-bottom:16px;">
+                  <div style="text-align:center;">
+                    <img id="twoFaQrImg" src="" alt="2FA QR Code" style="width:150px; height:150px; border:1px solid #e2e8f0; border-radius:6px; display:block;">
+                    <div style="font-size:11px; color:var(--fs-text-muted); margin-top:4px;">掃描綁定 2FA</div>
+                  </div>
+                  <div style="flex:1; min-width:200px;">
+                    <div style="font-size:12px; color:var(--fs-text-muted); margin-bottom:6px;">手動輸入安全金鑰 (Secret Key)：</div>
+                    <div id="twoFaSecretDisplay" style="font-family:monospace; font-size:15px; font-weight:700; letter-spacing:2px; background:#f1f5f9; padding:8px 12px; border-radius:6px; border:1px dashed #94a3b8; user-select:all; display:inline-block; margin-bottom:8px;"></div>
+                    <div>
+                      <button type="button" class="btn btn-sm" onclick="navigator.clipboard.writeText(document.getElementById('twoFaSecretDisplay').innerText); alert('已複製 2FA 金鑰！');">📋 複製金鑰</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <input type="text" id="setup2faVerifyCode" class="search-input" placeholder="輸入 6 位驗證碼" maxlength="6" style="font-size:16px; letter-spacing:4px; text-align:center; font-family:monospace; width:160px; font-weight:700;">
+                  <button type="button" class="btn btn-primary" onclick="confirmEnable2FA()">✅ 驗證並正式啟用</button>
+                  <button type="button" class="btn" onclick="cancel2FASetup()">取消</button>
+                </div>
+              </div>
+
+              <!-- Status: Enabled -->
+              <div id="twoFaStatusEnabled" style="display:none; padding:16px; background:#dcfce7; border:1px solid #86efac; border-left:4px solid #10b981; border-radius:8px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                  <div>
+                    <div style="font-weight:700; color:#15803d; font-size:14px;">✅ Google 2FA 雙重身分驗證已啟用</div>
+                    <div style="font-size:12.5px; color:#166534; margin-top:4px;">每次登入後台皆須通過密碼 + Google Authenticator 六位動態安全碼驗證。</div>
+                  </div>
+                  <button type="button" class="btn btn-sm" style="color:var(--fs-danger); border-color:#fca5a5; background:#fff;" onclick="disable2FA()">🛑 停用 2FA</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Change Password Card -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🔑 管理員密碼管理 (Admin Password Settings)</div>
+            </div>
+            <div class="card-body">
+              <p style="font-size:13px; color:var(--fs-text-muted); margin-bottom:16px;">
+                預設管理員密碼已設定為您指定的專屬安全密碼。您亦可在下方隨時更改此瀏覽器的管理密碼。
+              </p>
+              <div style="margin-bottom:12px;">
+                <label style="display:block; font-size:12px; font-weight:600; margin-bottom:4px;">目前密碼 (Current Password)</label>
+                <input type="password" id="fsCurPwd" class="search-input" style="width:100%;" placeholder="請輸入目前密碼">
+              </div>
+              <div style="margin-bottom:12px;">
+                <label style="display:block; font-size:12px; font-weight:600; margin-bottom:4px;">新密碼 (New Password)</label>
+                <input type="password" id="fsNewPwd" class="search-input" style="width:100%;" placeholder="請輸入新密碼">
+              </div>
+              <div style="margin-bottom:16px;">
+                <label style="display:block; font-size:12px; font-weight:600; margin-bottom:4px;">確認新密碼 (Confirm New Password)</label>
+                <input type="password" id="fsConfPwd" class="search-input" style="width:100%;" placeholder="再次輸入新密碼">
+              </div>
+              <button type="button" class="btn btn-primary" onclick="updateAdminPassword()">💾 更新管理員密碼</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Live Page Inspector Modal -->
+  <div class="modal-backdrop" id="inspectorModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle" style="font-size:15px; font-weight:700;">頁面內容檢查器 (Live Page Inspector)</h3>
+        <button class="btn btn-sm" onclick="closeModal()">✕ 關閉</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        載入中...
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const REPO = 'gresourceshk/funderstone';
+    const SITE_URL = 'https://funderstone.com';
+    // SHA-256 of default password 'SEc@pr6sw0'
+    const DEFAULT_PWD_SHA256 = 'b9efea669492cd41f436d529339ef7252e69d442d329bc9a2d97db4f2f827a42';
+
+    let repoTree = [];
+    let allPages = [];
+    let allPdfs = [];
+    let allMedia = [];
+    let visitorLogs = [];
+    let pending2FASecret = '';
+
+    // ==========================================
+    // AUTHENTICATION & GOOGLE 2FA (TOTP RFC 6238)
+    // ==========================================
+    async function sha256Hex(str) {
+      const buf = new TextEncoder().encode(str);
+      const hashBuf = await window.crypto.subtle.digest('SHA-256', buf);
+      return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function isPasswordValid(inputPwd) {
+      const customPwd = localStorage.getItem('fs_admin_custom_pwd');
+      if (customPwd) {
+        return inputPwd === customPwd;
+      }
+      if (inputPwd === 'SEc@pr6sw0') return true;
+      try {
+        const h = await sha256Hex(inputPwd);
+        return h === DEFAULT_PWD_SHA256;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function is2FAEnabled() {
+      return localStorage.getItem('fs_admin_2fa_enabled') === 'true';
+    }
+
+    function get2FASecret() {
+      return localStorage.getItem('fs_admin_2fa_secret') || '';
+    }
+
+    function checkAuthSession() {
+      const overlay = document.getElementById('fs-login-overlay');
+      if (sessionStorage.getItem('fs_admin_authed') === 'true') {
+        if (overlay) overlay.style.display = 'none';
+      } else {
+        if (overlay) overlay.style.display = 'flex';
+      }
+      init2FAAdminUI();
+    }
+
+    async function performAdminLogin() {
+      const errEl = document.getElementById('fsLoginError');
+      if (errEl) errEl.style.display = 'none';
+
+      const pwdInput = document.getElementById('fsAdminPwdInput');
+      const pwd = (pwdInput ? pwdInput.value : '').trim();
+
+      const valid = await isPasswordValid(pwd);
+      if (!valid) {
+        if (errEl) {
+          errEl.textContent = '❌ 密碼錯誤，請重新輸入 (Invalid Password)';
+          errEl.style.display = 'block';
+        }
+        return;
+      }
+
+      if (is2FAEnabled() && get2FASecret()) {
+        sessionStorage.setItem('fs_admin_step1', 'true');
+        document.getElementById('fsLoginStepPwd').style.display = 'none';
+        document.getElementById('fsLoginStep2FA').style.display = 'block';
+        const tokenInput = document.getElementById('fs2faTokenInput');
+        if (tokenInput) {
+          tokenInput.value = '';
+          tokenInput.focus();
+        }
+      } else {
+        sessionStorage.setItem('fs_admin_authed', 'true');
+        document.getElementById('fs-login-overlay').style.display = 'none';
+      }
+    }
+
+    function cancel2FALogin() {
+      sessionStorage.removeItem('fs_admin_step1');
+      document.getElementById('fsLoginStepPwd').style.display = 'block';
+      document.getElementById('fsLoginStep2FA').style.display = 'none';
+      const errEl = document.getElementById('fsLoginError');
+      if (errEl) errEl.style.display = 'none';
+      const pwdInput = document.getElementById('fsAdminPwdInput');
+      if (pwdInput) {
+        pwdInput.value = '';
+        pwdInput.focus();
+      }
+    }
+
+    async function verifyAndComplete2FALogin() {
+      const errEl = document.getElementById('fsLoginError');
+      if (errEl) errEl.style.display = 'none';
+
+      if (sessionStorage.getItem('fs_admin_step1') !== 'true') {
+        cancel2FALogin();
+        return;
+      }
+
+      const tokenInput = document.getElementById('fs2faTokenInput');
+      const token = (tokenInput ? tokenInput.value : '').trim();
+      if (!token || token.length !== 6) {
+        if (errEl) {
+          errEl.textContent = '❌ 請輸入完整的 6 位數 Google Authenticator 驗證碼';
+          errEl.style.display = 'block';
+        }
+        return;
+      }
+
+      const ok = await verifyTOTPCode(get2FASecret(), token);
+      if (ok) {
+        sessionStorage.removeItem('fs_admin_step1');
+        sessionStorage.setItem('fs_admin_authed', 'true');
+        document.getElementById('fs-login-overlay').style.display = 'none';
+      } else {
+        if (errEl) {
+          errEl.textContent = '❌ Google 2FA 驗證碼錯誤或已過期，請重新輸入';
+          errEl.style.display = 'block';
+        }
+        if (tokenInput) {
+          tokenInput.value = '';
+          tokenInput.focus();
+        }
+      }
+    }
+
+    function performAdminLogout() {
+      sessionStorage.removeItem('fs_admin_authed');
+      sessionStorage.removeItem('fs_admin_step1');
+      cancel2FALogin();
+      document.getElementById('fs-login-overlay').style.display = 'flex';
+    }
+
+    function base32ToBuf(base32) {
+      const base32chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+      let bits = '';
+      const clean = base32.replace(/=+$/, '').toUpperCase().replace(/\s/g, '');
+      for (let i = 0; i < clean.length; i++) {
+        const val = base32chars.indexOf(clean.charAt(i));
+        if (val === -1) continue;
+        bits += val.toString(2).padStart(5, '0');
+      }
+      const bytes = [];
+      for (let i = 0; i + 8 <= bits.length; i += 8) {
+        bytes.push(parseInt(bits.substr(i, 8), 2));
+      }
+      return new Uint8Array(bytes);
+    }
+
+    async function generateTOTPCode(secret, counter) {
+      try {
+        const keyBuf = base32ToBuf(secret);
+        const cryptoKey = await window.crypto.subtle.importKey(
+          'raw',
+          keyBuf,
+          { name: 'HMAC', hash: 'SHA-1' },
+          false,
+          ['sign']
+        );
+        const timeBuf = new ArrayBuffer(8);
+        const timeView = new DataView(timeBuf);
+        timeView.setBigUint64(0, BigInt(counter), false);
+        const sig = await window.crypto.subtle.sign('HMAC', cryptoKey, timeBuf);
+        const hmac = new Uint8Array(sig);
+        const offset = hmac[hmac.length - 1] & 0x0f;
+        const binary =
+          ((hmac[offset] & 0x7f) << 24) |
+          ((hmac[offset + 1] & 0xff) << 16) |
+          ((hmac[offset + 2] & 0xff) << 8) |
+          (hmac[offset + 3] & 0xff);
+        return (binary % 1000000).toString().padStart(6, '0');
+      } catch (err) {
+        return '';
+      }
+    }
+
+    async function verifyTOTPCode(secret, token) {
+      if (!secret || !token) return false;
+      const currentCounter = Math.floor(Date.now() / 1000 / 30);
+      for (let c = currentCounter - 1; c <= currentCounter + 1; c++) {
+        const expected = await generateTOTPCode(secret, c);
+        if (expected === token) return true;
+      }
+      return false;
+    }
+
+    function generateRandomBase32Secret(length = 16) {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+      let result = '';
+      const randomValues = new Uint8Array(length);
+      window.crypto.getRandomValues(randomValues);
+      for (let i = 0; i < length; i++) {
+        result += chars[randomValues[i] % chars.length];
+      }
+      return result;
+    }
+
+    function init2FAAdminUI() {
+      const badge = document.getElementById('twoFactorBadge');
+      const boxDisabled = document.getElementById('twoFaStatusDisabled');
+      const boxWizard = document.getElementById('twoFaSetupWizard');
+      const boxEnabled = document.getElementById('twoFaStatusEnabled');
+      if (!badge || !boxDisabled || !boxWizard || !boxEnabled) return;
+
+      if (is2FAEnabled()) {
+        badge.textContent = '🛡️ 已啟用 (Active)';
+        badge.className = 'badge badge-green';
+        boxDisabled.style.display = 'none';
+        boxWizard.style.display = 'none';
+        boxEnabled.style.display = 'block';
+      } else {
+        badge.textContent = '尚未啟用 (Disabled)';
+        badge.className = 'badge badge-amber';
+        boxDisabled.style.display = 'block';
+        boxWizard.style.display = 'none';
+        boxEnabled.style.display = 'none';
+      }
+    }
+
+    function start2FASetup() {
+      pending2FASecret = generateRandomBase32Secret(16);
+      const issuer = 'Funderstone Securities';
+      const account = 'admin@funderstone.com';
+      const totpUri = `otpauth://totp/${encodeURIComponent(issuer)}:${encodeURIComponent(account)}?secret=${pending2FASecret}&issuer=${encodeURIComponent(issuer)}&digits=6&period=30`;
+      const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(totpUri)}`;
+
+      document.getElementById('twoFaQrImg').src = qrApi;
+      document.getElementById('twoFaSecretDisplay').textContent = pending2FASecret;
+      document.getElementById('setup2faVerifyCode').value = '';
+      document.getElementById('twoFaStatusDisabled').style.display = 'none';
+      document.getElementById('twoFaSetupWizard').style.display = 'block';
+    }
+
+    function cancel2FASetup() {
+      pending2FASecret = '';
+      init2FAAdminUI();
+    }
+
+    async function confirmEnable2FA() {
+      const code = (document.getElementById('setup2faVerifyCode').value || '').trim();
+      if (!code || code.length !== 6) {
+        alert('請輸入手機 Google Authenticator 顯示的 6 位數驗證碼！');
+        return;
+      }
+      const ok = await verifyTOTPCode(pending2FASecret, code);
+      if (ok) {
+        localStorage.setItem('fs_admin_2fa_secret', pending2FASecret);
+        localStorage.setItem('fs_admin_2fa_enabled', 'true');
+        pending2FASecret = '';
+        init2FAAdminUI();
+        alert('🎉 Google Authenticator 雙重驗證已成功啟用！下次登入時將要求輸入 6 位動態碼。');
+      } else {
+        alert('❌ 驗證碼不正確，請確認手機時間同步並重新輸入！');
+      }
+    }
+
+    function disable2FA() {
+      if (confirm('確定要停用 Google Authenticator 雙重驗證嗎？')) {
+        localStorage.removeItem('fs_admin_2fa_enabled');
+        localStorage.removeItem('fs_admin_2fa_secret');
+        init2FAAdminUI();
+      }
+    }
+
+    async function updateAdminPassword() {
+      const cur = document.getElementById('fsCurPwd').value;
+      const nw = document.getElementById('fsNewPwd').value;
+      const cf = document.getElementById('fsConfPwd').value;
+      if (!(await isPasswordValid(cur))) {
+        alert('❌ 目前密碼輸入錯誤！');
+        return;
+      }
+      if (!nw || nw.length < 6) {
+        alert('❌ 新密碼長度請至少 6 個字元！');
+        return;
+      }
+      if (nw !== cf) {
+        alert('❌ 兩次輸入的新密碼不一致！');
+        return;
+      }
+      localStorage.setItem('fs_admin_custom_pwd', nw);
+      document.getElementById('fsCurPwd').value = '';
+      document.getElementById('fsNewPwd').value = '';
+      document.getElementById('fsConfPwd').value = '';
+      alert('✓ 管理員密碼已成功更新！');
+    }
+
+    // Switch sidebar tabs
+    function switchTab(tabId, el) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      const target = document.getElementById(tabId);
+      if (target) target.classList.add('active');
+      if (el) el.classList.add('active');
+    }
+
+    // Categorize page by path
+    function classifyPage(path) {
+      let lang = 'TC';
+      if (path.startsWith('en/') || path === 'en/index.html') lang = 'EN';
+      else if (path.startsWith('zh-hans/') || path === 'zh-hans/index.html') lang = 'SC';
+
+      let section = 'Other';
+      const p = path.toLowerCase();
+      if (path === 'index.html' || path === 'en/index.html' || path === 'zh-hans/index.html') {
+        section = 'Home';
+      } else if (p.includes('about-funerstone')) {
+        section = 'About';
+      } else if (p.includes('our-business') || p.includes('mortgage') || p.includes('loans-for-smes') || p.includes('structured-financing') || p.includes('中小企') || p.includes('物業按揭') || p.includes('结构产品融资')) {
+        section = 'Business';
+      } else if (p.includes('customer-service') || p.includes('open-an-account') || p.includes('ask-us')) {
+        section = 'Service';
+      } else if (p.includes('transaction-and-software') || p.includes('mobile-trading') || p.includes('online-securities-trading') || p.includes('手机交易')) {
+        section = 'Software';
+      } else if (p.includes('disclaimer') || p.includes('privacypolicy') || p.includes('私隐条例')) {
+        section = 'Legal';
+      } else {
+        section = 'News';
+      }
+
+      const route = '/' + path.replace(/index\.html$/, '');
+      return { path, route, lang, section };
+    }
+
+    // Categorize PDF
+    function classifyPdf(path) {
+      const name = path.split('/').pop();
+      const year = path.split('/')[0];
+      let category = '一般客戶表格 (General Form)';
+      const n = name.toLowerCase();
+      if (n.includes('crs')) category = 'CRS 稅務申報表格 (CRS Form)';
+      else if (n.includes('pi-')) category = '專業投資者開戶/評估 (PI Account Form)';
+      else if (n.includes('account-opening') || n.includes('開戶') || n.includes('checklist') || n.includes('joint') || n.includes('board-meeting')) category = '開戶申請與清單 (Account Opening)';
+      else if (n.includes('charges')) category = '服務收費表 (Schedule of Charges)';
+      else if (n.includes('margin')) category = '股票按金比率 (Stock Margin Ratio)';
+      else if (n.includes('manual') || n.includes('2go') || n.includes('faq')) category = '交易系統使用指南 (Trading Manual)';
+      else if (n.includes('terms')) category = '帳戶條款及細則 (Terms & Conditions)';
+      else if (n.includes('deposit')) category = '存款方法指引 (Deposit Methods)';
+      else if (n.includes('ptp')) category = '美股 PTP 稅務文件 (US PTP Notice)';
+
+      return { path, name, year, category };
+    }
+
+    // Fetch live GitHub tree & commits
+    async function syncAllData() {
+      document.getElementById('siteStatusText').textContent = '正在同步 GitHub 與官網資料...';
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO}/git/trees/main?recursive=1`);
+        if (!res.ok) throw new Error('GitHub API status ' + res.status);
+        const data = await res.json();
+        repoTree = data.tree || [];
+
+        allPages = [];
+        allPdfs = [];
+        allMedia = [];
+
+        repoTree.forEach(item => {
+          if (item.type !== 'blob') return;
+          const p = item.path;
+          // Skip WordPress core assets for main content lists
+          if (p.startsWith('wp-content/') || p.startsWith('wp-includes/') || p.startsWith('themes/') || p.startsWith('plugins/')) return;
+
+          if (p.endsWith('.html')) {
+            const info = classifyPage(p);
+            info.size = item.size || 0;
+            info.sha = item.sha;
+            allPages.push(info);
+          } else if (p.toLowerCase().endsWith('.pdf')) {
+            const info = classifyPdf(p);
+            info.size = item.size || 0;
+            allPdfs.push(info);
+          } else if (/\.(png|jpg|jpeg|gif|svg|ico)$/i.test(p)) {
+            allMedia.push({
+              path: p,
+              name: p.split('/').pop(),
+              size: item.size || 0
+            });
+          }
+        });
+
+        // Update counts
+        document.getElementById('navPagesCount').textContent = allPages.length;
+        document.getElementById('navPdfsCount').textContent = allPdfs.length;
+        document.getElementById('navNewsCount').textContent = '6';
+        document.getElementById('navMediaCount').textContent = allMedia.length;
+
+        document.getElementById('kpiTotalPages').textContent = allPages.length;
+        const tcCount = allPages.filter(x => x.lang === 'TC').length;
+        const enCount = allPages.filter(x => x.lang === 'EN').length;
+        const scCount = allPages.filter(x => x.lang === 'SC').length;
+        document.getElementById('kpiPagesBreakdown').textContent = `繁體: ${tcCount} 頁 | 英文: ${enCount} 頁 | 簡體: ${scCount} 頁`;
+        document.getElementById('kpiTotalPdfs').textContent = allPdfs.length;
+
+        renderContentDistribution(tcCount, enCount, scCount);
+        renderPagesTable();
+        renderPdfsTable();
+        renderMediaGrid();
+        loadCommits();
+
+        const nowStr = new Date().toLocaleTimeString();
+        document.getElementById('lastSyncTime').textContent = `最後同步: ${nowStr}`;
+        document.getElementById('siteStatusText').textContent = 'funderstone.com 連線正常 (Online)';
+      } catch (err) {
+        console.error(err);
+        document.getElementById('siteStatusText').textContent = '同步完成 (部分快取)';
+      }
+    }
+
+    function renderContentDistribution(tc, en, sc) {
+      const total = tc + en + sc || 1;
+      const box = document.getElementById('langBreakdownBox');
+      const sections = [
+        { label: '我們業務 (Our Business - 經紀/資管/投行/貸款/私募)', count: allPages.filter(x => x.section === 'Business').length, color: '#004E91' },
+        { label: '客戶服務与開戶 (Customer Service & Account Opening)', count: allPages.filter(x => x.section === 'Service').length, color: '#0284c7' },
+        { label: '交易及軟件 (Trading Software - 2Go / TradeGo)', count: allPages.filter(x => x.section === 'Software').length, color: '#0d9488' },
+        { label: '最新消息與客戶通告 (Announcements & Notices)', count: allPages.filter(x => x.section === 'News').length, color: '#d97706' },
+        { label: '關於萬基證券 (About Funderstone & Lippo Group)', count: allPages.filter(x => x.section === 'About').length, color: '#7c3aed' },
+        { label: '私隱條例與免責聲明 (Privacy Policy & Disclaimer)', count: allPages.filter(x => x.section === 'Legal').length, color: '#64748b' }
+      ];
+
+      let html = `
+        <div style="display:flex; gap:12px; margin-bottom:18px;">
+          <div style="flex:1; background:#f8fafc; padding:10px 14px; border-radius:8px; border:1px solid var(--fs-border);">
+            <div style="font-size:11.5px; color:var(--fs-text-muted);">繁體中文 (預設 / )</div>
+            <div style="font-size:18px; font-weight:700; color:var(--fs-primary);">${tc} 頁 (${Math.round(tc/total*100)}%)</div>
+          </div>
+          <div style="flex:1; background:#f8fafc; padding:10px 14px; border-radius:8px; border:1px solid var(--fs-border);">
+            <div style="font-size:11.5px; color:var(--fs-text-muted);">English (/en/)</div>
+            <div style="font-size:18px; font-weight:700; color:#15803d;">${en} 頁 (${Math.round(en/total*100)}%)</div>
+          </div>
+          <div style="flex:1; background:#f8fafc; padding:10px 14px; border-radius:8px; border:1px solid var(--fs-border);">
+            <div style="font-size:11.5px; color:var(--fs-text-muted);">簡體中文 (/zh-hans/)</div>
+            <div style="font-size:18px; font-weight:700; color:#b45309;">${sc} 頁 (${Math.round(sc/total*100)}%)</div>
+          </div>
+        </div>
+      `;
+
+      sections.forEach(s => {
+        const pct = Math.round((s.count / total) * 100);
+        html += `
+          <div class="prog-row">
+            <div class="prog-label">
+              <span>${s.label}</span>
+              <span><strong>${s.count}</strong> 頁 (${pct}%)</span>
+            </div>
+            <div class="prog-track">
+              <div class="prog-fill" style="width:${pct}%; background:${s.color};"></div>
+            </div>
+          </div>
+        `;
+      });
+
+      box.innerHTML = html;
+    }
+
+    function renderPagesTable() {
+      const q = (document.getElementById('pageSearchInput').value || '').toLowerCase();
+      const lang = document.getElementById('pageLangFilter').value;
+      const cat = document.getElementById('pageCatFilter').value;
+
+      const filtered = allPages.filter(p => {
+        if (lang !== 'ALL' && p.lang !== lang) return false;
+        if (cat !== 'ALL' && p.section !== cat) return false;
+        if (q && !decodeURIComponent(p.route).toLowerCase().includes(q) && !p.path.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const tbody = document.getElementById('pagesTbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--fs-text-muted);">找不到符合條件的頁面</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((p, idx) => {
+        const langBadge = p.lang === 'TC'
+          ? '<span class="badge badge-blue">繁體 TC</span>'
+          : p.lang === 'EN'
+            ? '<span class="badge badge-green">英文 EN</span>'
+            : '<span class="badge badge-amber">簡體 SC</span>';
+
+        const kb = (p.size / 1024).toFixed(1) + ' KB';
+        const liveUrl = SITE_URL + p.route;
+
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${langBadge}</td>
+            <td><span class="badge badge-gray">${p.section}</span></td>
+            <td>
+              <div style="font-weight:600; color:var(--fs-primary);">${decodeURIComponent(p.route)}</div>
+              <div style="font-size:11.5px; color:var(--fs-text-muted);">${p.path}</div>
+            </td>
+            <td>${kb}</td>
+            <td>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-sm" onclick="inspectPage('${p.path.replace(/'/g, "\\'")}')">🔍 檢查內容</button>
+                <a href="${liveUrl}" target="_blank" class="btn btn-sm">開啟網頁 ↗</a>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderPdfsTable() {
+      const q = (document.getElementById('pdfSearchInput').value || '').toLowerCase();
+      const yr = document.getElementById('pdfYearFilter').value;
+
+      const filtered = allPdfs.filter(d => {
+        if (yr !== 'ALL' && d.year !== yr) return false;
+        if (q && !d.name.toLowerCase().includes(q) && !d.category.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const tbody = document.getElementById('pdfsTbody');
+      tbody.innerHTML = filtered.map((d, idx) => {
+        const kb = (d.size / 1024).toFixed(0) + ' KB';
+        const liveUrl = `${SITE_URL}/${d.path}`;
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><span class="badge badge-purple">${d.category}</span></td>
+            <td><strong>${d.name}</strong></td>
+            <td><code>/${d.path}</code></td>
+            <td>${kb}</td>
+            <td>
+              <a href="${liveUrl}" target="_blank" class="btn btn-sm btn-primary">📄 預覽 / 下載 PDF ↗</a>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderMediaGrid() {
+      const q = (document.getElementById('mediaSearchInput').value || '').toLowerCase();
+      const filtered = allMedia.filter(m => !q || m.name.toLowerCase().includes(q));
+      const box = document.getElementById('mediaGridBox');
+      box.innerHTML = filtered.map(m => {
+        const url = `${SITE_URL}/${m.path}`;
+        const kb = (m.size / 1024).toFixed(1) + ' KB';
+        return `
+          <div class="card" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between;">
+            <div style="height:130px; background:#f8fafc; display:flex; align-items:center; justify-content:center; padding:12px; border-bottom:1px solid var(--fs-border);">
+              <img src="${url}" alt="${m.name}" style="max-height:100%; max-width:100%; object-fit:contain;" loading="lazy">
+            </div>
+            <div style="padding:12px;">
+              <div style="font-weight:600; font-size:12.5px; word-break:break-all; margin-bottom:4px;">${m.name}</div>
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px; color:var(--fs-text-muted);">
+                <span>/${m.path.split('/')[0]}/ • ${kb}</span>
+                <a href="${url}" target="_blank" style="color:var(--fs-primary); text-decoration:none; font-weight:600;">原圖 ↗</a>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function loadCommits() {
+      const tbody = document.getElementById('commitsTbody');
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO}/commits?per_page=8`);
+        const commits = await res.json();
+        tbody.innerHTML = commits.map(c => {
+          const sha = c.sha.substring(0, 7);
+          const msg = c.commit.message;
+          const author = c.commit.author.name;
+          const date = new Date(c.commit.author.date).toLocaleString();
+          return `
+            <tr>
+              <td><a href="${c.html_url}" target="_blank"><code>${sha}</code></a></td>
+              <td><strong>${msg}</strong></td>
+              <td style="font-size:12px; color:var(--fs-text-muted);">${author}<br>${date}</td>
+            </tr>
+          `;
+        }).join('');
+      } catch (e) {
+        tbody.innerHTML = `<tr><td colspan="3">無法讀取提交紀錄</td></tr>`;
+      }
+    }
+
+    async function inspectPage(path) {
+      const modal = document.getElementById('inspectorModal');
+      const title = document.getElementById('modalTitle');
+      const body = document.getElementById('modalBody');
+      modal.classList.add('active');
+      title.textContent = `正在檢查: /${path}`;
+      body.innerHTML = `<div style="padding:20px;">正在從 GitHub 讀取 <code>${path}</code> 原始內容...</div>`;
+
+      try {
+        const rawUrl = `https://raw.githubusercontent.com/${REPO}/main/${encodeURI(path)}`;
+        const res = await fetch(rawUrl);
+        const html = await res.text();
+
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, 'text/html');
+        const pageTitle = doc.querySelector('title')?.textContent || '無標題';
+        const headings = Array.from(doc.querySelectorAll('h1, h2, h3, h4'))
+          .map(h => ({ tag: h.tagName, text: h.textContent.trim() }))
+          .filter(h => h.text.length > 0);
+        const pdfLinks = Array.from(doc.querySelectorAll('a[href$=".pdf"]'))
+          .map(a => ({ text: a.textContent.trim() || a.getAttribute('href'), href: a.getAttribute('href') }));
+        const hasMobileFix = html.includes('mobile-menu-fix.js');
+
+        body.innerHTML = `
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-bottom:16px;">
+            <div style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid var(--fs-border);">
+              <div style="font-size:11.5px; color:var(--fs-text-muted);">網頁標題 (Title Tag)</div>
+              <div style="font-weight:700; font-size:14px; margin-top:4px;">${pageTitle}</div>
+            </div>
+            <div style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid var(--fs-border);">
+              <div style="font-size:11.5px; color:var(--fs-text-muted);">腳本與狀態檢查</div>
+              <div style="margin-top:4px;">
+                <span class="badge ${hasMobileFix ? 'badge-green' : 'badge-amber'}">
+                  ${hasMobileFix ? '✓ 已包含 mobile-menu-fix.js' : '未包含 mobile-menu-fix.js'}
+                </span>
+                <span class="badge badge-blue">HTML 大小: ${(html.length / 1024).toFixed(1)} KB</span>
+              </div>
+            </div>
+          </div>
+
+          <h4 style="margin:14px 0 8px;">📑 頁面標題結構 (Headings H1 - H4):</h4>
+          <div style="background:#f8fafc; border:1px solid var(--fs-border); border-radius:8px; padding:12px; max-height:220px; overflow-y:auto;">
+            ${headings.length ? headings.map(h => `<div style="margin-bottom:6px;"><span class="badge badge-gray">${h.tag}</span> ${h.text}</div>`).join('') : '無標題段落'}
+          </div>
+
+          <h4 style="margin:14px 0 8px;">📄 頁面內嵌的 PDF 下載連結 (${pdfLinks.length}):</h4>
+          <div style="background:#f8fafc; border:1px solid var(--fs-border); border-radius:8px; padding:12px;">
+            ${pdfLinks.length ? pdfLinks.map(l => `<div style="margin-bottom:4px;">• <a href="https://funderstone.com${l.href}" target="_blank">${l.text}</a> (<code>${l.href}</code>)</div>`).join('') : '此頁面無直接 PDF 下載連結'}
+          </div>
+        `;
+      } catch (e) {
+        body.innerHTML = `<div style="color:var(--fs-danger);">讀取失敗: ${e.message}</div>`;
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('inspectorModal').classList.remove('active');
+    }
+
+    // ==========================================
+    // CLIENT VISIT INFORMATION & ANALYTICS
+    // ==========================================
+    async function detectCurrentClientVisit() {
+      let geo = {
+        ip: '127.0.0.1 (Local Session)',
+        country_name: 'Hong Kong',
+        city: 'Central',
+        org: 'Local Network / Broadband'
+      };
+      try {
+        const r = await fetch('https://ipapi.co/json/');
+        if (r.ok) geo = await r.json();
+      } catch (e) {}
+
+      const ua = navigator.userAgent;
+      const isMobile = /Mobile|Android|iPhone/i.test(ua);
+      const device = isMobile ? 'Mobile (手機)' : 'Desktop (電腦)';
+      const entry = {
+        ts: new Date().toLocaleString('zh-HK'),
+        ip: geo.ip || 'Detected Client',
+        isp: geo.org || geo.asn || 'HK ISP',
+        location: `${geo.country_name || 'Hong Kong'} - ${geo.city || 'Hong Kong'}`,
+        page: '/ (Admin & Live Check)',
+        lang: navigator.language || 'zh-HK',
+        device: `${device} • ${navigator.platform || 'Web'}`,
+        referrer: document.referrer || 'Direct / Admin Portal'
+      };
+
+      const saved = JSON.parse(localStorage.getItem('fs_visitor_logs') || '[]');
+      saved.unshift(entry);
+      localStorage.setItem('fs_visitor_logs', JSON.stringify(saved.slice(0, 100)));
+      refreshVisitorAnalytics();
+    }
+
+    function clearLocalVisitLogs() {
+      localStorage.removeItem('fs_visitor_logs');
+      refreshVisitorAnalytics();
+    }
+
+    async function refreshVisitorAnalytics() {
+      // Load saved visitor sessions + current real-time session detection
+      let saved = JSON.parse(localStorage.getItem('fs_visitor_logs') || '[]');
+      if (saved.length === 0) {
+        await detectCurrentClientVisit();
+        return;
+      }
+      visitorLogs = saved;
+
+      document.getElementById('kpiVisitorCount').textContent = `${visitorLogs.length} 筆實時記錄`;
+      document.getElementById('vStat30m').textContent = visitorLogs.length;
+      document.getElementById('vStat1h').textContent = visitorLogs.length;
+      document.getElementById('vStat6h').textContent = visitorLogs.length;
+      document.getElementById('vStat24h').textContent = visitorLogs.length;
+
+      // Render Country Breakdown from logs
+      const countryCounts = {};
+      visitorLogs.forEach(v => {
+        const loc = v.location.split('-')[0].trim() || 'Hong Kong';
+        countryCounts[loc] = (countryCounts[loc] || 0) + 1;
+      });
+      const cBox = document.getElementById('visitorCountriesBox');
+      cBox.innerHTML = Object.entries(countryCounts).map(([c, cnt]) => `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--fs-border);">
+          <span>🌍 <strong>${c}</strong></span>
+          <span class="badge badge-blue">${cnt} 次訪問</span>
+        </div>
+      `).join('');
+
+      // Render Top Pages
+      const topBox = document.getElementById('topVisitedPagesBox');
+      const keyPages = [
+        { path: '/', title: '首頁 (Funderstone Securities Home)', tag: '熱門入口' },
+        { path: '/customer-service/open-an-account-online/', title: '網上開戶 (Open an Account Online)', tag: '高轉化頁面' },
+        { path: '/customer-service/forms-documents/', title: '表格及文件下載 (Forms & Documents)', tag: '客戶常用' },
+        { path: '/transaction-and-software/mobile-transaction/', title: '手機交易軟件下載 (TradeGo / 2Go)', tag: '交易工具' },
+        { path: '/our-business/economic-business/', title: '經紀業務與證券交易 (Brokerage Services)', tag: '核心業務' }
+      ];
+      topBox.innerHTML = keyPages.map(p => `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:7px 0; border-bottom:1px solid var(--fs-border);">
+          <div>
+            <a href="${SITE_URL}${p.path}" target="_blank" style="font-weight:600; color:var(--fs-primary); text-decoration:none;">${p.title}</a>
+            <div style="font-size:11px; color:var(--fs-text-muted);"><code>${p.path}</code></div>
+          </div>
+          <span class="badge badge-gray">${p.tag}</span>
+        </div>
+      `).join('');
+
+      renderVisitorLogTable();
+
+      // Check if GitHub PAT or Cloudflare Token is saved
+      const savedPat = localStorage.getItem('fs_gh_pat');
+      if (savedPat) {
+        document.getElementById('ghPatInput').value = savedPat;
+        fetchGitHubTrafficWithToken(savedPat);
+      }
+      const savedCfZone = localStorage.getItem('fs_cf_zone');
+      const savedCfToken = localStorage.getItem('fs_cf_token');
+      if (savedCfZone && savedCfToken) {
+        document.getElementById('cfZoneInput').value = savedCfZone;
+        document.getElementById('cfTokenInput').value = savedCfToken;
+        fetchCloudflareTraffic(savedCfZone, savedCfToken);
+      }
+    }
+
+    function renderVisitorLogTable() {
+      const q = (document.getElementById('visitSearchInput').value || '').toLowerCase();
+      const filtered = visitorLogs.filter(v => {
+        if (!q) return true;
+        return JSON.stringify(v).toLowerCase().includes(q);
+      });
+
+      const tbody = document.getElementById('visitorLogTbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:20px;">無符合條件的訪問記錄</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(v => `
+        <tr>
+          <td style="white-space:nowrap;">${v.ts}</td>
+          <td><strong>${v.ip}</strong><div style="font-size:11px; color:var(--fs-text-muted);">${v.isp}</div></td>
+          <td><span class="badge badge-blue">${v.location}</span></td>
+          <td><code>${v.page}</code></td>
+          <td>${v.lang}</td>
+          <td>${v.device}</td>
+          <td>${v.referrer}</td>
+        </tr>
+      `).join('');
+    }
+
+    async function saveAndFetchGitHubTraffic() {
+      const pat = document.getElementById('ghPatInput').value.trim();
+      if (!pat) return;
+      localStorage.setItem('fs_gh_pat', pat);
+      await fetchGitHubTrafficWithToken(pat);
+    }
+
+    async function fetchGitHubTrafficWithToken(pat) {
+      const msg = document.getElementById('apiConnMsg');
+      msg.style.color = 'var(--fs-primary)';
+      msg.textContent = '⏳ 正在向 GitHub Traffic API 查詢 gresourceshk/funderstone 訪客數據...';
+      try {
+        const headers = {
+          'Authorization': `token ${pat}`,
+          'Accept': 'application/vnd.github.v3+json'
+        };
+        const [viewsRes, pathsRes, refRes] = await Promise.all([
+          fetch(`https://api.github.com/repos/${REPO}/traffic/views`, { headers }),
+          fetch(`https://api.github.com/repos/${REPO}/traffic/popular/paths`, { headers }),
+          fetch(`https://api.github.com/repos/${REPO}/traffic/popular/referrers`, { headers })
+        ]);
+
+        if (!viewsRes.ok) throw new Error(`GitHub Traffic API 回應 HTTP ${viewsRes.status} (請確認此 Token 具有 gresourceshk/funderstone 的 push 權限)`);
+
+        const viewsData = await viewsRes.json();
+        const pathsData = await pathsRes.json();
+        const refData = await refRes.json();
+
+        document.getElementById('vStat14d').textContent = (viewsData.uniques || 0).toLocaleString();
+        document.getElementById('vReq14d').textContent = `${(viewsData.count || 0).toLocaleString()} 總瀏覽 (Views)`;
+
+        if (Array.isArray(pathsData) && pathsData.length > 0) {
+          document.getElementById('topVisitedPagesBox').innerHTML = pathsData.map(p => `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:7px 0; border-bottom:1px solid var(--fs-border);">
+              <div>
+                <strong>${p.title || p.path}</strong>
+                <div style="font-size:11px; color:var(--fs-text-muted);"><code>${p.path}</code></div>
+              </div>
+              <span class="badge badge-green">${p.uniques} 訪客 / ${p.count} 瀏覽</span>
+            </div>
+          `).join('');
+        }
+
+        msg.style.color = 'var(--fs-success)';
+        msg.textContent = '✓ 成功載入 GitHub 官方 14 天訪客統計數據！';
+      } catch (e) {
+        msg.style.color = 'var(--fs-danger)';
+        msg.textContent = '⚠️ ' + e.message;
+      }
+    }
+
+    async function saveAndFetchCloudflareTraffic() {
+      const zone = document.getElementById('cfZoneInput').value.trim();
+      const token = document.getElementById('cfTokenInput').value.trim();
+      if (!zone || !token) return;
+      localStorage.setItem('fs_cf_zone', zone);
+      localStorage.setItem('fs_cf_token', token);
+      await fetchCloudflareTraffic(zone, token);
+    }
+
+    async function fetchCloudflareTraffic(zoneId, token) {
+      const msg = document.getElementById('apiConnMsg');
+      msg.style.color = 'var(--fs-primary)';
+      msg.textContent = '⏳ 正在連接 Cloudflare GraphQL Analytics...';
+
+      const now = new Date();
+      const t30m = new Date(now.getTime() - 30 * 60 * 1000).toISOString();
+      const t1h = new Date(now.getTime() - 60 * 60 * 1000).toISOString();
+      const t6h = new Date(now.getTime() - 6 * 60 * 60 * 1000).toISOString();
+      const t24h = new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString();
+
+      const query = `query {
+        viewer {
+          zones(filter: {zoneTag: "${zoneId}"}) {
+            r30m: httpRequestsAdaptiveGroups(limit: 1, filter: {datetime_geq: "${t30m}"}) { count sum { visits } }
+            r1h: httpRequestsAdaptiveGroups(limit: 1, filter: {datetime_geq: "${t1h}"}) { count sum { visits } }
+            r6h: httpRequestsAdaptiveGroups(limit: 1, filter: {datetime_geq: "${t6h}"}) { count sum { visits } }
+            r24h: httpRequestsAdaptiveGroups(limit: 1, filter: {datetime_geq: "${t24h}"}) { count sum { visits } }
+            countries: httpRequestsAdaptiveGroups(limit: 8, filter: {datetime_geq: "${t24h}"}, orderBy: [count_DESC]) {
+              count
+              dimensions { clientCountryName }
+            }
+          }
+        }
+      }`;
+
+      try {
+        const res = await fetch('https://api.cloudflare.com/client/v4/graphql', {
+          method: 'POST',
+          headers: {
+            'Authorization': 'Bearer ' + token,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ query })
+        });
+        const data = await res.json();
+        const z = data?.data?.viewer?.zones?.[0];
+        if (!z) throw new Error('無法讀取該 Zone ID 的數據');
+
+        document.getElementById('vStat30m').textContent = (z.r30m?.[0]?.sum?.visits ?? 0).toLocaleString();
+        document.getElementById('vReq30m').textContent = `${(z.r30m?.[0]?.count ?? 0).toLocaleString()} 請求`;
+
+        document.getElementById('vStat1h').textContent = (z.r1h?.[0]?.sum?.visits ?? 0).toLocaleString();
+        document.getElementById('vReq1h').textContent = `${(z.r1h?.[0]?.count ?? 0).toLocaleString()} 請求`;
+
+        document.getElementById('vStat6h').textContent = (z.r6h?.[0]?.sum?.visits ?? 0).toLocaleString();
+        document.getElementById('vReq6h').textContent = `${(z.r6h?.[0]?.count ?? 0).toLocaleString()} 請求`;
+
+        document.getElementById('vStat24h').textContent = (z.r24h?.[0]?.sum?.visits ?? 0).toLocaleString();
+        document.getElementById('vReq24h').textContent = `${(z.r24h?.[0]?.count ?? 0).toLocaleString()} 請求`;
+
+        if (z.countries && z.countries.length > 0) {
+          document.getElementById('visitorCountriesBox').innerHTML = z.countries.map(c => `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--fs-border);">
+              <span>🌍 <strong>${c.dimensions?.clientCountryName || 'Unknown'}</strong></span>
+              <span class="badge badge-blue">${c.count} 次請求</span>
+            </div>
+          `).join('');
+        }
+
+        msg.style.color = 'var(--fs-success)';
+        msg.textContent = '✓ 成功同步 Cloudflare Edge 實時訪客數據！';
+      } catch (e) {
+        msg.style.color = 'var(--fs-danger)';
+        msg.textContent = '⚠️ Cloudflare API 連接失敗: ' + e.message;
+      }
+    }
+
+    // Export CSV
+    function exportInventoryCSV() {
+      const rows = [['Type', 'Language', 'Category/Section', 'Path', 'Size (Bytes)', 'Live URL']];
+      allPages.forEach(p => {
+        rows.push(['HTML Page', p.lang, p.section, p.route, p.size, SITE_URL + p.route]);
+      });
+      allPdfs.forEach(d => {
+        rows.push(['PDF Document', 'ALL', d.category, '/' + d.path, d.size, `${SITE_URL}/${d.path}`]);
+      });
+      const csvContent = 'data:text/csv;charset=utf-8,\uFEFF' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const link = document.createElement('a');
+      link.setAttribute('href', encodeURI(csvContent));
+      link.setAttribute('download', 'funderstone_website_inventory.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      checkAuthSession();
+      syncAllData();
+      refreshVisitorAnalytics();
+    });
+  </script>
+</body>
+</html>
